@@ -1,0 +1,52 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "JSONPlaceholder (demo target)",
+    "version": "1.0.0",
+    "description": "Subset of the public jsonplaceholder.typicode.com API used as the deployed target for this demo."
+  },
+  "servers": [
+    { "url": "https://jsonplaceholder.typicode.com" }
+  ],
+  "paths": {
+    "/posts": {
+      "get": {
+        "summary": "List posts",
+        "responses": {
+          "200": { "description": "list of posts" }
+        }
+      }
+    },
+    "/posts/{id}": {
+      "get": {
+        "summary": "Get single post",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "single post" },
+          "404": { "description": "not found" }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "summary": "List users",
+        "responses": {
+          "200": { "description": "list of users" }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "summary": "Get single user",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "single user" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+name: Post-Deploy QA Agent — Example Caller (click 'Run workflow' to launch)
+
+# Example consumer of the post-deploy QA Agent reusable workflow. In
+# production a consumer product repository would host a workflow that
+# looks like this one but pins the reusable at a specific semver tag
+# from a separate central repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_type:
+        description: 'Auth strategy for the deployed target'
+        required: true
+        type: choice
+        default: 'api-key'
+        options:
+          - none
+          - api-key
+          - oauth-client-credentials
+          - service-credentials
+          - custom
+      environment_name:
+        description: 'Environment name (drives per-env scoping)'
+        required: true
+        type: string
+        default: 'dev'
+
+jobs:
+  qa:
+    uses: ./.github/workflows/qa-agent-reusable.yml
+    with:
+      AUTH_TYPE: ${{ inputs.auth_type }}
+      ENVIRONMENT_NAME: ${{ inputs.environment_name }}
+      CENTRIFY_BUNDLE_NAME: 'jsonplaceholder-qa-bundle'
+      AZURE_KEY_VAULT_NAME: 'demo-platform-kv'
+      NOTIFY_EMAILS: ''
