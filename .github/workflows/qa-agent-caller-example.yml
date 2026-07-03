@@ -1,4 +1,4 @@
-name: Post-Deploy QA Agent — Example Caller (click 'Run workflow' to launch)
+name: Post-Deploy QA Agent — Example Caller
 
 # Example consumer of the post-deploy QA Agent reusable workflow. In
 # production a consumer product repository would host a workflow that

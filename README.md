@@ -85,17 +85,25 @@ fallbacks with your own placeholder values:
 | `DEMO_TEAM_BUNDLE_JSON`       | `fetch_centrify_team_bundle.py`        | JSON object: `DEV_API_URL`, `OPENAPI_PATH`, `TEST_API_KEY`, `API_KEY_HEADER`, `POSTMAN_API_KEY`, `POSTMAN_WORKSPACE_ID` |
 | `DEMO_PLATFORM_BUNDLE_JSON`   | `fetch_azure_platform_bundle.py`       | JSON object: `GENAI_BASE_URL`, `GENAI_MODEL`, `GENAI_CLIENT_ID`, `GENAI_CLIENT_SECRET`, `LOGIC_APP_EMAIL_WEBHOOK_URL` |
 
-## How to run
+## How to inspect a run
+
+Every past run of this pipeline is public. Anyone can read the full log and
+download the produced artifacts without a GitHub account.
 
 1. Open the [Actions tab](../../actions).
-2. Select **"Post-Deploy QA Agent — Example Caller (click 'Run workflow'
-   to launch)"** in the left sidebar.
-3. Click **Run workflow**, optionally adjust the `auth_type` and
-   `environment_name` inputs, then click the green button.
-4. Watch the pipeline. Total run time is under two minutes.
-5. When the run finishes, download the `qa-agent-run-<n>` artifact from
-   the run summary to inspect the generated collection, Newman HTML/JSON
-   reports, and the run summary HTML.
+2. Select **"Post-Deploy QA Agent — Example Caller"** in the left sidebar.
+3. Click the most recent green run at the top of the list.
+4. Read any step to follow the flow — the 15-second DEMO banner, the
+   simulated Centrify + Azure Key Vault fetches, the real Newman execution
+   against `https://jsonplaceholder.typicode.com`, the summary output, and
+   the drift-hash metadata.
+5. Scroll to the **Artifacts** panel and download `qa-agent-run-<n>` to
+   inspect the generated Postman collection, Newman HTML/JSON reports, and
+   the run summary HTML.
+
+Triggering a fresh run manually requires write access to this repository —
+which by GitHub's security policy is limited to me. If you would like to see
+a fresh execution, open an issue or reach out and I will kick one off.
 
 ## Repository layout
 
